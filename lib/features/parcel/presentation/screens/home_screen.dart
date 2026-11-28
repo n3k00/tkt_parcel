@@ -10,7 +10,6 @@ import '../../../../providers/printer_provider.dart';
 import '../../../../shared/helpers/printer_connect_navigation.dart';
 import '../../../../shared/widgets/app_drawer.dart';
 import '../../../../shared/widgets/app_scaffold.dart';
-import '../providers/parcel_form_provider.dart';
 import '../widgets/parcel_form_view.dart';
 import '../widgets/parcel_next_action_button.dart';
 
@@ -28,7 +27,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      ref.read(parcelFormProvider.notifier).reset();
       unawaited(
         ref
             .read(syncRepositoryProvider.future)

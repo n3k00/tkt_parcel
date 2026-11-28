@@ -24,6 +24,7 @@ import '../../../parcel/presentation/screens/parcel_list_screen.dart';
 import '../../../printing/presentation/widgets/parcel_label_print_widgets.dart';
 import '../../../settings/presentation/providers/settings_provider.dart';
 import '../providers/voucher_preview_provider.dart';
+import '../split_parcel_type_suggestions.dart';
 import '../widgets/dispatch_info_section.dart';
 import '../widgets/parcel_image_preview_card.dart';
 import '../widgets/voucher_card.dart';
@@ -585,6 +586,7 @@ class _VoucherReprintPreviewScreenState
                     if (preview.splitChildren.isNotEmpty) ...[
                       const SizedBox(height: AppSpacing.md),
                       _SplitChildrenSection(
+                        parentQuantity: preview.parcel.numberOfParcels,
                         children: preview.splitChildren,
                         onChildTap: (child) {
                           final childId = child.id;
@@ -697,15 +699,25 @@ class _VoucherReprintPreviewScreenState
 
 class _SplitChildrenSection extends StatelessWidget {
   const _SplitChildrenSection({
+    required this.parentQuantity,
     required this.children,
     required this.onChildTap,
   });
 
+  final int parentQuantity;
   final List<ParcelModel> children;
   final ValueChanged<ParcelModel> onChildTap;
 
   @override
   Widget build(BuildContext context) {
+    final splitQuantity = children.fold<int>(
+      0,
+      (total, child) => total + child.numberOfParcels,
+    );
+    final remainingQuantity = (parentQuantity - splitQuantity).clamp(
+      0,
+      parentQuantity,
+    );
     return Card(
       margin: EdgeInsets.zero,
       child: Padding(
@@ -723,6 +735,22 @@ class _SplitChildrenSection extends StatelessWidget {
                     style: AppTextStyles.subtitle.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Wrap(
+              spacing: AppSpacing.md,
+              runSpacing: AppSpacing.xs,
+              children: [
+                Text('Parent $parentQuantity', style: AppTextStyles.caption),
+                Text('Split $splitQuantity', style: AppTextStyles.caption),
+                Text(
+                  'Remaining $remainingQuantity',
+                  style: AppTextStyles.caption.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textPrimary,
                   ),
                 ),
               ],
@@ -764,12 +792,15 @@ class _SplitChildRow extends StatelessWidget {
             padding: const EdgeInsets.all(AppSpacing.sm),
             child: Row(
               children: [
-                Container(
-                  width: 4,
-                  height: 54,
-                  decoration: BoxDecoration(
-                    color: _statusColor(parcel.status),
-                    borderRadius: const BorderRadius.all(Radius.circular(999)),
+                Tooltip(
+                  message: parcel.status.value,
+                  child: Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      color: _statusColor(parcel.status),
+                      shape: BoxShape.circle,
+                    ),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.md),
@@ -804,15 +835,18 @@ class _SplitChildRow extends StatelessWidget {
                               color: AppColors.textSecondary,
                             ),
                           ),
-                          Text(
-                            driverName == null || driverName.isEmpty
-                                ? 'Driver မပါသေး'
-                                : 'Driver $driverName',
-                            style: AppTextStyles.caption.copyWith(
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
                         ],
+                      ),
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(
+                        driverName == null || driverName.isEmpty
+                            ? 'Driver: မသတ်မှတ်ရသေး'
+                            : 'Driver: $driverName',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.caption.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
                       ),
                     ],
                   ),
@@ -869,7 +903,7 @@ class _SplitVoucherDialogState extends State<_SplitVoucherDialog> {
     );
     _charges = TextEditingController(text: '0');
     _cashAdvance = TextEditingController(text: '0');
-    _parcelType = TextEditingController();
+    _parcelType = TextEditingController()..addListener(_onParcelTypeChanged);
     _remark = TextEditingController(text: widget.parent.remark);
   }
 
@@ -878,9 +912,14 @@ class _SplitVoucherDialogState extends State<_SplitVoucherDialog> {
     _qty.dispose();
     _charges.dispose();
     _cashAdvance.dispose();
+    _parcelType.removeListener(_onParcelTypeChanged);
     _parcelType.dispose();
     _remark.dispose();
     super.dispose();
+  }
+
+  void _onParcelTypeChanged() {
+    setState(() {});
   }
 
   @override
@@ -1019,6 +1058,10 @@ class _SplitVoucherDialogState extends State<_SplitVoucherDialog> {
 
   Widget _referenceCard(BuildContext context) {
     final children = widget.summary.children;
+    final suggestions = remainingParcelTypeSuggestions(_parentReferenceType, [
+      for (final child in children) child.parcelType,
+      _parcelType.text,
+    ]);
 
     return Card(
       margin: EdgeInsets.zero,
@@ -1045,6 +1088,13 @@ class _SplitVoucherDialogState extends State<_SplitVoucherDialog> {
               value: _parentReferenceType,
               helper: 'Parent qty ${widget.parent.numberOfParcels}',
             ),
+            const SizedBox(height: AppSpacing.sm),
+            _referenceBlock(
+              context,
+              label: 'Parent Cash Advance',
+              value: widget.parent.cashAdvance.toStringAsFixed(0),
+              helper: 'Parent voucher',
+            ),
             if (children.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.sm),
               for (final child in children)
@@ -1054,6 +1104,38 @@ class _SplitVoucherDialogState extends State<_SplitVoucherDialog> {
                   value: child.parcelType.isEmpty ? '-' : child.parcelType,
                   helper: 'Qty ${child.numberOfParcels}',
                 ),
+            ],
+            if (suggestions.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.md),
+              Text(
+                'Parcel Type suggestions',
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              Wrap(
+                spacing: AppSpacing.xs,
+                runSpacing: AppSpacing.xs,
+                children: [
+                  for (final suggestion in suggestions)
+                    InputChip(
+                      label: Text(suggestion),
+                      onPressed: () {
+                        final current = _parcelType.text.trim();
+                        final updated = current.isEmpty
+                            ? suggestion
+                            : '$current $suggestion';
+                        _parcelType.value = TextEditingValue(
+                          text: updated,
+                          selection: TextSelection.collapsed(
+                            offset: updated.length,
+                          ),
+                        );
+                      },
+                    ),
+                ],
+              ),
             ],
           ],
         ),

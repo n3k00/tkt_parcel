@@ -22,7 +22,7 @@ void _logLabelPrint(String message) {
 }
 
 LabelSettingsConfig _effectiveLabelSettings(LabelSettingsConfig settings) {
-  if (settings.labelSize.id == LabelSizePreset.mm75x90.id) {
+  if (settings.labelSize.isPortraitShippingLabel) {
     final fallbackFieldLabelSize = (settings.bodyFontSize * 0.68)
         .clamp(18.0, 20.0)
         .toDouble();
@@ -316,8 +316,7 @@ class ParcelLabelPreview extends StatelessWidget {
                   color: Colors.black,
                   fontFamily: FontFamilies.myanmar,
                 ),
-                child:
-                    effectiveSettings.labelSize.id == LabelSizePreset.mm75x90.id
+                child: effectiveSettings.labelSize.isPortraitShippingLabel
                     ? LayoutBuilder(
                         builder: (_, _) {
                           final designWidth =
@@ -330,20 +329,25 @@ class ParcelLabelPreview extends StatelessWidget {
                           return FittedBox(
                             fit: BoxFit.scaleDown,
                             alignment: Alignment.topLeft,
-                            child: SizedBox(
-                              width: designWidth,
-                              height: designHeight,
-                              child: _LabelPreview75x90(
-                                settings: effectiveSettings,
-                                businessPhone: businessPhone,
-                                name: name,
-                                phone: phone,
-                                destination: address,
-                                parcelType: parcelType,
-                                quantity: quantity,
-                                note: note,
-                                createdAt: createdAt,
-                                trackingId: trackingId,
+                            child: ConstrainedBox(
+                              constraints: BoxConstraints(
+                                minWidth: designWidth,
+                                maxWidth: designWidth,
+                                minHeight: designHeight,
+                              ),
+                              child: IntrinsicHeight(
+                                child: _LabelPreview75x90(
+                                  settings: effectiveSettings,
+                                  businessPhone: businessPhone,
+                                  name: name,
+                                  phone: phone,
+                                  destination: address,
+                                  parcelType: parcelType,
+                                  quantity: quantity,
+                                  note: note,
+                                  createdAt: createdAt,
+                                  trackingId: trackingId,
+                                ),
                               ),
                             ),
                           );

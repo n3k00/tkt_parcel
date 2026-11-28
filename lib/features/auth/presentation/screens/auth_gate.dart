@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/config/app_config.dart';
 import '../../../../shared/widgets/app_error_view.dart';
+import '../../../parcel/presentation/providers/parcel_form_provider.dart';
 import '../../../parcel/presentation/screens/home_screen.dart';
 import '../../providers/auth_provider.dart';
 import 'auth_splash_screen.dart';
@@ -67,6 +68,7 @@ class _MissingProfileView extends ConsumerWidget {
             FilledButton.icon(
               onPressed: () async {
                 await ref.read(authRepositoryProvider).signOut();
+                ref.invalidate(parcelFormProvider);
               },
               icon: const Icon(Icons.logout_rounded),
               label: const Text('Sign Out'),

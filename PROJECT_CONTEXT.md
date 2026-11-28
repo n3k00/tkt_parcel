@@ -47,7 +47,7 @@ dart run build_runner build --delete-conflicting-outputs
 The project uses `pos_printer_kit` for printer integration and includes Bluetooth/storage permissions. Printer-related code is organized under `lib/features/printer`, `lib/features/printing`, and core printer services. Voucher/label printing appears image-based, which helps preserve Myanmar text rendering on thermal printers.
 
 Label Settings supports selectable parcel label stock sizes: `75 x 50 mm`,
-`80 x 60 mm`, and portrait `75 x 90 mm`. The selected size controls the label preview aspect ratio,
+`80 x 60 mm`, portrait `75 x 90 mm`, and portrait `75 x 100 mm`. The selected size controls the label preview aspect ratio,
 hidden image capture pixel size, and TSPL print command width/height in mm.
 The `75 x 50 mm` label uses a compact text plus right-side tracking-ID QR
 layout and intentionally does not print the tracking ID as text on the label.
@@ -58,10 +58,14 @@ The `75 x 90 mm` label uses a portrait shipping-label layout with business
 title, business phone and local `createdAt` date, receiver name/phone, normal
 To and Qty rows, a grapheme-safe 36-character/two-line ellipsized parcel type, an optional two-line Note
 section, and a real tracking QR with tracking ID text. When Note is empty its
-section is hidden and the QR is allowed more space. Existing shorter label
-layouts remain unchanged. The renderer uses the full fixed portrait canvas,
+section is hidden and the QR is allowed more space. `75 x 100 mm` uses the same
+portrait design on a taller 600 x 800 px canvas with its own saved settings
+profile and 75 x 100 mm print dimensions. Existing shorter label
+layouts are unchanged. Both portrait sizes measure content height and scale
+down within the paper canvas when large saved font/spacing settings would
+otherwise overflow. The renderer uses the full fixed portrait canvas,
 reserves a readable footer for the QR, and protects Myanmar title glyphs from
-clipping. The three label sizes are selected from a full-width dropdown so the
+clipping. The four label sizes are selected from a full-width dropdown so the
 labels do not wrap on narrow phone screens. The `75 x 90 mm` font sliders use
 the same ranges as the renderer (`Title 36-72`, `Subtitle 14-28`,
 `Body 20-38`, and `Field Labels 16-30`), so every slider step affects preview and print instead of being
@@ -73,7 +77,7 @@ For `75 x 90 mm`, Row Gap uses the same effective `0-12` range in Settings and
 the renderer, so every slider value changes both preview and printed spacing.
 Each label size stores its own title, subtitle, body, field-label, padding, and
 row-gap profile in SharedPreferences. Switching between `75 x 50`, `80 x 60`,
-and `75 x 90` reloads that size's saved profile. Legacy shared label values are
+`75 x 90`, and `75 x 100` reloads that size's saved profile. Legacy shared label values are
 retained as fallback when a size has not yet been saved, so upgrades do not
 discard existing operator settings.
 Because label sliders are shared across stock sizes, the `80 x 60 mm` render
@@ -86,6 +90,12 @@ preview and print.
 Printer connect currently uses the package default `PrinterConnectPage`. Open it through `openPrinterConnectPage(...)` so Android Bluetooth/Nearby devices permissions are checked first. Avoid replacing the package UI unless explicitly requested. The app currently depends on `pos_printer_kit` branch `codex/fix-printer-connection-hangs` with package path `packages/pos_printer_kit`; that branch moves retry/disconnect-before-connect handling into the package/core layer.
 
 Official voucher printing is server-first for new parcels: the app must call Supabase `create_parcel_with_counter(...)`, receive the official `tracking_id`, repaint the voucher with that ID, save locally, and only then print. Preview/local draft IDs are not authoritative.
+
+Create Parcel form state is account-scoped. Home remount/profile refresh must
+not clear a draft in progress. Reset after the voucher save/print completion
+flow (including server-created recovery cases), and invalidate the draft when
+signing out or changing accounts. In-progress drafts are not persisted across
+app process termination.
 
 If Supabase parcel creation succeeds but local save or physical print fails, do not delete the server parcel or reuse the tracking ID. The recovery workflow is to refresh/pull Parcel History, find the server-created official parcel, and reprint that same tracking ID.
 
@@ -125,7 +135,16 @@ against remaining quantity, rejects negative charges/cash advance, and asks for
 confirmation before sending a one-row `p_splits` array to the RPC. The split
 dialog shows parent and previous child parcel types in a Reference card; the new
 child Parcel Type input stays blank and is required so operators consciously
-enter the child parcel type. Parent vouchers with quantity `1` may also use this
+enter the child parcel type. The Reference card offers suggestion chips from
+unused parent parcel type segments split after each case-insensitive `kg`
+boundary, retaining any trailing text. Segments used by previous children or
+selected in the current dialog are hidden. A weight-only segment beginning
+with a number inherits the preceding named-item prefix; a later named segment
+updates that prefix. Only the suggestion text changes, not stored parcel data.
+Selecting chips appends to the
+editable child Parcel Type value. If a selected segment is deleted or changed
+in the input, its chip reappears; the original reference and stored parent
+data remain unchanged. Parent vouchers with quantity `1` may also use this
 flow as a correction voucher when the original charges were left as `0` or need
 to be re-stated. In that case the child quantity is fixed at `1`, the operator
 enters the corrected charges/cash advance/parcel type, and ledger/incoming
@@ -158,8 +177,9 @@ Parcel History shows parent/master vouchers only. Split child vouchers are hidde
 from the normal list to keep history readable. Typing a child tracking ID still
 maps back to the parent row, while QR scanning a child tracking ID opens that
 child voucher detail/reprint directly. Parent voucher detail shows a Split
-Children section with color status indicators, quantity, charges, and driver
-name when available; child rows tap through to their own reprint/detail screen.
+Children section with parent/split/remaining quantity summary. Each child row
+shows a color-only status marker, quantity, charges, and driver (or an
+unassigned fallback); child rows tap through to their own reprint/detail screen.
 
 Parcel History, parcel detail, and reprint are offline-capable for parcels already saved in the local Drift database. Creating a new official parcel remains online-only because it must call Supabase for the official tracking ID. If profile/server refresh fails while offline, the app may use the last cached staff profile to keep local branch filtering available.
 

@@ -10,6 +10,7 @@ import '../../../../shared/widgets/app_loading.dart';
 import '../../../../shared/widgets/app_scaffold.dart';
 import '../../../../shared/widgets/section_card.dart';
 import '../../../../providers/parcel_repository_provider.dart';
+import '../../../parcel/presentation/providers/parcel_form_provider.dart';
 import '../../data/models/staff_profile.dart';
 import '../../providers/auth_provider.dart';
 import 'auth_gate.dart';
@@ -205,6 +206,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
 
     try {
       await ref.read(authRepositoryProvider).signOut();
+      ref.invalidate(parcelFormProvider);
       if (!mounted) {
         return;
       }

@@ -153,7 +153,7 @@ class SettingsRepository {
   }) async {
     final labelSize =
         forSize ?? LabelSizePreset.fromId(_preferences.getLabelSize());
-    final defaultFieldLabelFontSize = labelSize.id == LabelSizePreset.mm75x90.id
+    final defaultFieldLabelFontSize = labelSize.isPortraitShippingLabel
         ? 20.0
         : 42.0;
     return LabelSettingsConfig(
@@ -161,26 +161,26 @@ class SettingsRepository {
       titleFontSize: _normalizeLabelValue(
         _preferences.getLabelTitleFontSize(labelSizeId: labelSize.id),
         fallback: _defaultLabelTitleFontSize,
-        min: labelSize.id == LabelSizePreset.mm75x90.id ? 36 : 52,
-        max: labelSize.id == LabelSizePreset.mm75x90.id ? 72 : 110,
+        min: labelSize.isPortraitShippingLabel ? 36 : 52,
+        max: labelSize.isPortraitShippingLabel ? 72 : 110,
       ),
       subtitleFontSize: _normalizeLabelValue(
         _preferences.getLabelSubtitleFontSize(labelSizeId: labelSize.id),
         fallback: _defaultLabelSubtitleFontSize,
-        min: labelSize.id == LabelSizePreset.mm75x90.id ? 14 : 22,
-        max: labelSize.id == LabelSizePreset.mm75x90.id ? 28 : 52,
+        min: labelSize.isPortraitShippingLabel ? 14 : 22,
+        max: labelSize.isPortraitShippingLabel ? 28 : 52,
       ),
       bodyFontSize: _normalizeLabelValue(
         _preferences.getLabelBodyFontSize(labelSizeId: labelSize.id),
         fallback: _defaultLabelBodyFontSize,
-        min: labelSize.id == LabelSizePreset.mm75x90.id ? 20 : 30,
-        max: labelSize.id == LabelSizePreset.mm75x90.id ? 38 : 64,
+        min: labelSize.isPortraitShippingLabel ? 20 : 30,
+        max: labelSize.isPortraitShippingLabel ? 38 : 64,
       ),
       fieldLabelFontSize: _normalizeLabelValue(
         _preferences.getLabelFieldLabelFontSize(labelSizeId: labelSize.id),
         fallback: defaultFieldLabelFontSize,
-        min: labelSize.id == LabelSizePreset.mm75x90.id ? 16 : 22,
-        max: labelSize.id == LabelSizePreset.mm75x90.id ? 30 : 56,
+        min: labelSize.isPortraitShippingLabel ? 16 : 22,
+        max: labelSize.isPortraitShippingLabel ? 30 : 56,
       ),
       paddingTop: _normalizeLabelValue(
         _preferences.getLabelPaddingTop(labelSizeId: labelSize.id),
@@ -198,7 +198,7 @@ class SettingsRepository {
         _preferences.getLabelRowGap(labelSizeId: labelSize.id),
         fallback: _defaultLabelRowGap,
         min: 0,
-        max: labelSize.id == LabelSizePreset.mm75x90.id
+        max: labelSize.isPortraitShippingLabel
             ? 12
             : labelSize.id == LabelSizePreset.mm80x60.id
             ? 48

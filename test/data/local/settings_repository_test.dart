@@ -73,6 +73,25 @@ void main() {
     expect(saved.labelSize, LabelSizePreset.mm75x90);
   });
 
+  test('saves 75x100 portrait label size with its own profile', () async {
+    final portrait = await repository.getLabelSettings(
+      forSize: LabelSizePreset.mm75x100,
+    );
+    expect(portrait.labelSize.widthPx, 600);
+    expect(portrait.labelSize.heightPx, 800);
+    await repository.saveLabelSettings(
+      portrait.copyWith(bodyFontSize: 32, rowGap: 10),
+    );
+    final saved = await repository.getLabelSettings();
+    final original = await repository.getLabelSettings(
+      forSize: LabelSizePreset.mm75x90,
+    );
+    expect(saved.labelSize, LabelSizePreset.mm75x100);
+    expect(saved.bodyFontSize, 32);
+    expect(saved.rowGap, 10);
+    expect(original.bodyFontSize, isNot(32));
+  });
+
   test('saves zero label padding values', () async {
     final initial = await repository.getLabelSettings();
 

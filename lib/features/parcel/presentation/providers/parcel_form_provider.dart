@@ -156,7 +156,10 @@ class ParcelFormNotifier extends AsyncNotifier<ParcelFormState> {
   int _formVersion = 0;
 
   @override
-  Future<ParcelFormState> build() => _createInitialState();
+  Future<ParcelFormState> build() {
+    ref.watch(currentUserProvider.select((user) => user?.id));
+    return _createInitialState();
+  }
 
   Future<ParcelFormState> _createInitialState() async {
     final townRepository = ref.read(townRepositoryProvider);

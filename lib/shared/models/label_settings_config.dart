@@ -35,7 +35,16 @@ class LabelSizePreset {
     heightPx: 720,
   );
 
-  static const values = [mm75x50, mm80x60, mm75x90];
+  static const mm75x100 = LabelSizePreset(
+    id: '75x100',
+    label: '75 x 100 mm',
+    widthMm: 75,
+    heightMm: 100,
+    widthPx: 600,
+    heightPx: 800,
+  );
+
+  static const values = [mm75x50, mm80x60, mm75x90, mm75x100];
 
   final String id;
   final String label;
@@ -43,6 +52,8 @@ class LabelSizePreset {
   final double heightMm;
   final int widthPx;
   final int heightPx;
+
+  bool get isPortraitShippingLabel => id == mm75x90.id || id == mm75x100.id;
 
   double get aspectRatio => widthMm / heightMm;
 

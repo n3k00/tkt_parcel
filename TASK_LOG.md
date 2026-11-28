@@ -6,6 +6,18 @@ TKT Parcel is an offline-first Flutter parcel voucher app focused on Android cou
 Latest full product/release status: Unknown / needs confirmation.
 
 ## Completed Work
+- Removed unconditional Create Parcel form reset from Home mount. Form state now tracks signed-in user ID, and login/sign-out invalidates the draft; voucher completion keeps its existing reset/recovery behavior. Drafts are still memory-only across app process termination.
+- Verified the form-reset change with six app/drawer/voucher widget tests, targeted Dart analysis of changed files, and `git diff --check`; all passed. Real-device draft preservation across profile refresh still needs operator verification.
+- Split / Correct Voucher Reference offers case-insensitive `kg`-boundary parcel type suggestion chips from the parent; original reference text and server data stay unchanged.
+- Refined split suggestions to show only unused parent segments: previous child parcel types and chips selected in the current dialog are excluded case-insensitively. Selecting multiple chips appends to the editable child Parcel Type; original reference text remains visible.
+- Split suggestion visibility now follows the current editable Child Parcel Type text rather than a permanent clicked-chip list. Deleting or changing a selected segment restores its chip, while previous-child segments remain excluded.
+- Expanded weight-only `kg` segments in Split / Correct suggestions using the preceding named-item prefix (for example, `ဂျပ်20kg19.5kg` suggests `ဂျပ်20kg` and `ဂျပ်19.5kg`). A later named segment updates the prefix; the stored parcel type remains unchanged.
+- Added parent cash advance to the Split / Correct Voucher Reference card as selectable text; child input still starts at zero and remains independently editable. No database changes.
+- Added a `75 x 100 mm` label preset using the existing portrait shipping-label design, a 600 x 800 px capture canvas, matching TSPL dimensions, and independent per-size settings; existing presets remain unchanged.
+- Verified the label change with 23 focused tests and `flutter analyze` (no issues). Physical 75 x 100 mm printer output still needs a real-device test.
+- Fixed portrait label overflow observed on-device at 75 x 90 mm with large saved font/spacing settings. The portrait content measures its natural height and scales down to the selected paper canvas when needed; added dense-settings overflow tests for both 75 x 90 and 75 x 100 mm.
+- Parcel Detail Split Children section now shows parent, split, and remaining quantities alongside each child's existing status color, quantity, charges, and driver.
+- Polished Split Children comparison: wrapping quantity summary, larger color-only status marker with tooltip, quantity/charges on one line, and driver on its own line with an explicit unassigned fallback. No database changes.
 - Created `PROJECT_CONTEXT.md` for future Codex threads.
 - Created `DATABASE_NOTES.md` for Drift schema and migration guidance.
 - Created `RELEASE_CHECKLIST.md` for final MVP release readiness checks.

@@ -55,49 +55,49 @@ class _LabelSettingsScreenState extends ConsumerState<LabelSettingsScreen> {
   bool _shouldRestoreReceiptPrinter = false;
 
   double _titleFontMin(LabelSizePreset labelSize) {
-    return labelSize.id == LabelSizePreset.mm75x90.id
+    return labelSize.isPortraitShippingLabel
         ? LabelSettingsDimens.titleFontMin75x90
         : LabelSettingsDimens.titleFontMin;
   }
 
   double _titleFontMax(LabelSizePreset labelSize) {
-    return labelSize.id == LabelSizePreset.mm75x90.id
+    return labelSize.isPortraitShippingLabel
         ? LabelSettingsDimens.titleFontMax75x90
         : LabelSettingsDimens.titleFontMax;
   }
 
   double _subtitleFontMin(LabelSizePreset labelSize) {
-    return labelSize.id == LabelSizePreset.mm75x90.id
+    return labelSize.isPortraitShippingLabel
         ? LabelSettingsDimens.subtitleFontMin75x90
         : LabelSettingsDimens.subtitleFontMin;
   }
 
   double _subtitleFontMax(LabelSizePreset labelSize) {
-    return labelSize.id == LabelSizePreset.mm75x90.id
+    return labelSize.isPortraitShippingLabel
         ? LabelSettingsDimens.subtitleFontMax75x90
         : LabelSettingsDimens.subtitleFontMax;
   }
 
   double _bodyFontMin(LabelSizePreset labelSize) {
-    return labelSize.id == LabelSizePreset.mm75x90.id
+    return labelSize.isPortraitShippingLabel
         ? LabelSettingsDimens.bodyFontMin75x90
         : LabelSettingsDimens.bodyFontMin;
   }
 
   double _bodyFontMax(LabelSizePreset labelSize) {
-    return labelSize.id == LabelSizePreset.mm75x90.id
+    return labelSize.isPortraitShippingLabel
         ? LabelSettingsDimens.bodyFontMax75x90
         : LabelSettingsDimens.bodyFontMax;
   }
 
   double _fieldLabelFontMin(LabelSizePreset labelSize) {
-    return labelSize.id == LabelSizePreset.mm75x90.id
+    return labelSize.isPortraitShippingLabel
         ? LabelSettingsDimens.fieldLabelFontMin75x90
         : LabelSettingsDimens.fieldLabelFontMin;
   }
 
   double _fieldLabelFontMax(LabelSizePreset labelSize) {
-    return labelSize.id == LabelSizePreset.mm75x90.id
+    return labelSize.isPortraitShippingLabel
         ? LabelSettingsDimens.fieldLabelFontMax75x90
         : LabelSettingsDimens.fieldLabelFontMax;
   }
@@ -130,7 +130,7 @@ class _LabelSettingsScreenState extends ConsumerState<LabelSettingsScreen> {
     if (labelSize.id == LabelSizePreset.mm80x60.id) {
       return LabelSettingsDimens.rowGapMax80x60;
     }
-    if (labelSize.id == LabelSizePreset.mm75x90.id) {
+    if (labelSize.isPortraitShippingLabel) {
       return LabelSettingsDimens.rowGapMax75x90;
     }
     return LabelSettingsDimens.rowGapMax;
@@ -140,7 +140,7 @@ class _LabelSettingsScreenState extends ConsumerState<LabelSettingsScreen> {
     if (labelSize.id == LabelSizePreset.mm80x60.id) {
       return LabelSettingsDimens.rowGapMin80x60;
     }
-    if (labelSize.id == LabelSizePreset.mm75x90.id) {
+    if (labelSize.isPortraitShippingLabel) {
       return LabelSettingsDimens.rowGapMin75x90;
     }
     return LabelSettingsDimens.rowGapMin;

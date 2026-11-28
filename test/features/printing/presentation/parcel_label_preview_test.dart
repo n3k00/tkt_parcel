@@ -199,6 +199,82 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('renders 75x100 shipping label with the portrait layout', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light(),
+        home: const Scaffold(
+          body: SizedBox(
+            width: 600,
+            child: ParcelLabelPreview(
+              settings: LabelSettingsConfig(
+                labelSize: LabelSizePreset.mm75x100,
+                titleFontSize: 60,
+                subtitleFontSize: 24,
+                bodyFontSize: 32,
+                paddingTop: 12,
+                paddingHorizontal: 18,
+                rowGap: 10,
+              ),
+              businessPhone: '09666628053',
+              name: 'Receiver',
+              phone: '09899794056',
+              address: 'Taunggyi',
+              parcelType: 'Parcel',
+              quantity: 2,
+              note: 'Deliver at gate',
+              trackingId: 'LSO-261107-0034',
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Parcel Type'), findsOneWidget);
+    expect(find.text('NOTE'), findsOneWidget);
+    expect(find.byType(QrImageView), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  for (final size in [LabelSizePreset.mm75x90, LabelSizePreset.mm75x100]) {
+    testWidgets('${size.id} fits dense saved settings without overflow', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light(),
+          home: Scaffold(
+            body: SizedBox(
+              width: 600,
+              child: ParcelLabelPreview(
+                settings: LabelSettingsConfig(
+                  labelSize: size,
+                  titleFontSize: 72,
+                  subtitleFontSize: 28,
+                  bodyFontSize: 38,
+                  fieldLabelFontSize: 30,
+                  paddingTop: 48,
+                  paddingHorizontal: 48,
+                  rowGap: 12,
+                ),
+                businessPhone: '09666628053,09679143312',
+                name: 'မိုးကျော်နိုင်',
+                phone: '09899794056',
+                address: 'တာချီလိတ်',
+                parcelType: 'အဝတ်အထည်နှင့် လူသုံးကုန်ပစ္စည်းများ',
+                quantity: 3,
+                note: 'အိမ်အရောက်ပို့ရန် ဖုန်းကြိုဆက်ပေးပါ',
+                trackingId: 'TGI-260805-0001',
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('hides empty note on 75x90 shipping label', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
