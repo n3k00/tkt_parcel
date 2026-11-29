@@ -14,6 +14,7 @@ import '../../../../core/theme/app_text_styles.dart';
 import '../../../../data/models/enums/payment_status.dart';
 import '../constants/parcel_form_dimens.dart';
 import '../providers/parcel_form_provider.dart';
+import 'receiver_fields.dart';
 
 class ParcelFormView extends ConsumerWidget {
   const ParcelFormView({super.key});
@@ -86,31 +87,7 @@ class ParcelFormView extends ConsumerWidget {
                         ).copyWith(errorText: form.fieldErrors['senderPhone']),
                       ),
                       const SizedBox(height: AppSpacing.md),
-                      TextFormField(
-                        initialValue: form.receiverName,
-                        onChanged: controller.updateReceiverName,
-                        decoration: AppInputDecoration.basic(
-                          label: 'Receiver Name',
-                          hint: 'Enter receiver name',
-                          prefixIcon: const Icon(Icons.person_2_outlined),
-                        ).copyWith(errorText: form.fieldErrors['receiverName']),
-                      ),
-                      const SizedBox(height: AppSpacing.md),
-                      TextFormField(
-                        initialValue: form.receiverPhone,
-                        onChanged: controller.updateReceiverPhone,
-                        keyboardType: TextInputType.phone,
-                        decoration:
-                            AppInputDecoration.basic(
-                              label: 'Receiver Phone',
-                              hint: 'Enter receiver phone',
-                              prefixIcon: const Icon(
-                                Icons.phone_in_talk_outlined,
-                              ),
-                            ).copyWith(
-                              errorText: form.fieldErrors['receiverPhone'],
-                            ),
-                      ),
+                      ReceiverFields(form: form),
                     ],
                   ),
                 ),
