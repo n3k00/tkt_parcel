@@ -5,14 +5,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/app_input_decoration.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../providers/parcel_repository_provider.dart';
+import '../../../auth/providers/auth_provider.dart';
 import '../providers/parcel_form_provider.dart';
-import '../providers/parcel_list_provider.dart';
-import 'receiver_suggestions.dart';
 
 class ReceiverFields extends ConsumerStatefulWidget {
-  const ReceiverFields({super.key, required this.form});
+  const ReceiverFields({
+    super.key,
+    required this.form,
+    required this.accountId,
+  });
 
   final ParcelFormState form;
+  final String? accountId;
 
   @override
   ConsumerState<ReceiverFields> createState() => _ReceiverFieldsState();
@@ -26,6 +31,8 @@ class _ReceiverFieldsState extends ConsumerState<ReceiverFields> {
   Timer? _debounce;
   String _query = '';
   bool _byPhone = false;
+  int _searchVersion = 0;
+  List<({String name, String phone})> _suggestions = const [];
 
   @override
   void initState() {
@@ -39,11 +46,18 @@ class _ReceiverFieldsState extends ConsumerState<ReceiverFields> {
   @override
   void didUpdateWidget(covariant ReceiverFields oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.form.formVersion != oldWidget.form.formVersion) {
-      _name.text = widget.form.receiverName;
-      _phone.text = widget.form.receiverPhone;
+    if (widget.accountId != oldWidget.accountId ||
+        widget.form.formVersion != oldWidget.form.formVersion) {
+      _name.text = widget.accountId != oldWidget.accountId
+          ? ''
+          : widget.form.receiverName;
+      _phone.text = widget.accountId != oldWidget.accountId
+          ? ''
+          : widget.form.receiverPhone;
       _debounce?.cancel();
+      _searchVersion++;
       _query = '';
+      _suggestions = const [];
     }
   }
 
@@ -55,7 +69,13 @@ class _ReceiverFieldsState extends ConsumerState<ReceiverFields> {
 
   void _hideSuggestions() {
     _debounce?.cancel();
-    if (mounted && _query.isNotEmpty) setState(() => _query = '');
+    _searchVersion++;
+    if (mounted && (_query.isNotEmpty || _suggestions.isNotEmpty)) {
+      setState(() {
+        _query = '';
+        _suggestions = const [];
+      });
+    }
   }
 
   void _onChanged(String value, {required bool byPhone}) {
@@ -66,18 +86,56 @@ class _ReceiverFieldsState extends ConsumerState<ReceiverFields> {
       form.updateReceiverName(value);
     }
     _debounce?.cancel();
-    setState(() => _query = '');
-    _debounce = Timer(const Duration(milliseconds: 250), () {
-      if (mounted) {
+    final version = ++_searchVersion;
+    setState(() => _suggestions = const []);
+    _debounce = Timer(
+      const Duration(milliseconds: 250),
+      () => _search(value, byPhone: byPhone, version: version),
+    );
+  }
+
+  Future<void> _search(
+    String value, {
+    required bool byPhone,
+    required int version,
+  }) async {
+    final term = byPhone ? value.replaceAll(RegExp(r'\D'), '') : value.trim();
+    if (term.length < 3) return;
+    final accountId = widget.accountId;
+    try {
+      final profile = await ref.read(staffProfileProvider.future);
+      if (!mounted ||
+          accountId != widget.accountId ||
+          profile == null ||
+          !profile.isActive ||
+          profile.userId != accountId ||
+          version != _searchVersion) {
+        return;
+      }
+      final results = await ref
+          .read(parcelRepositoryProvider)
+          .findReceivers(
+            query: value,
+            byPhone: byPhone,
+            isAdmin: profile.isAdmin,
+            branchId: profile.branchId,
+            cityCode: profile.branchCityCode,
+          );
+      if (mounted &&
+          accountId == widget.accountId &&
+          version == _searchVersion) {
         setState(() {
           _query = value;
           _byPhone = byPhone;
+          _suggestions = results;
         });
       }
-    });
+    } catch (_) {
+      // Suggestions are optional; form entry must continue if local lookup fails.
+    }
   }
 
-  void _select(ReceiverSuggestion suggestion) {
+  void _select(({String name, String phone}) suggestion) {
     _debounce?.cancel();
     _name.text = suggestion.name;
     _phone.text = suggestion.phone;
@@ -103,8 +161,6 @@ class _ReceiverFieldsState extends ConsumerState<ReceiverFields> {
 
   @override
   Widget build(BuildContext context) {
-    final history = ref.watch(branchParcelHistoryProvider).value ?? const [];
-    final suggestions = receiverSuggestions(history, _query, byPhone: _byPhone);
     return Column(
       children: [
         TextFormField(
@@ -129,7 +185,7 @@ class _ReceiverFieldsState extends ConsumerState<ReceiverFields> {
             prefixIcon: const Icon(Icons.phone_in_talk_outlined),
           ).copyWith(errorText: widget.form.fieldErrors['receiverPhone']),
         ),
-        if (suggestions.isNotEmpty &&
+        if (_suggestions.isNotEmpty &&
             (_byPhone ? _phoneFocus.hasFocus : _nameFocus.hasFocus))
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.xs),
@@ -138,7 +194,7 @@ class _ReceiverFieldsState extends ConsumerState<ReceiverFields> {
               elevation: 2,
               child: Column(
                 children: [
-                  for (final suggestion in suggestions)
+                  for (final suggestion in _suggestions)
                     ListTile(
                       dense: true,
                       title: Text(suggestion.name),

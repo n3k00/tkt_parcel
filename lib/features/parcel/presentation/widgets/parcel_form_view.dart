@@ -14,6 +14,7 @@ import '../../../../core/theme/app_text_styles.dart';
 import '../../../../data/models/enums/payment_status.dart';
 import '../constants/parcel_form_dimens.dart';
 import '../providers/parcel_form_provider.dart';
+import '../../../auth/providers/auth_provider.dart';
 import 'receiver_fields.dart';
 
 class ParcelFormView extends ConsumerWidget {
@@ -23,6 +24,7 @@ class ParcelFormView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final formAsync = ref.watch(parcelFormProvider);
     final controller = ref.read(parcelFormProvider.notifier);
+    final accountId = ref.watch(currentUserProvider.select((user) => user?.id));
 
     return formAsync.when(
       data: (form) => LayoutBuilder(
@@ -87,7 +89,7 @@ class ParcelFormView extends ConsumerWidget {
                         ).copyWith(errorText: form.fieldErrors['senderPhone']),
                       ),
                       const SizedBox(height: AppSpacing.md),
-                      ReceiverFields(form: form),
+                      ReceiverFields(form: form, accountId: accountId),
                     ],
                   ),
                 ),

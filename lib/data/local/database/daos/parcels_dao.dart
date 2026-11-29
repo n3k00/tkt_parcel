@@ -4,6 +4,56 @@ part of '../app_database.dart';
 class ParcelsDao extends DatabaseAccessor<AppDatabase> with _$ParcelsDaoMixin {
   ParcelsDao(super.db);
 
+  Future<List<({String name, String phone})>> findReceivers({
+    required String query,
+    required bool byPhone,
+    required bool isAdmin,
+    String? branchId,
+    String? cityCode,
+  }) async {
+    final term = byPhone
+        ? query.replaceAll(RegExp(r'\D'), '')
+        : query.trim().toLowerCase();
+    if (term.length < 3 ||
+        (!isAdmin && (branchId ?? '').isEmpty && (cityCode ?? '').isEmpty)) {
+      return const [];
+    }
+    final rows = await customSelect(
+      r'''
+      WITH contacts AS (
+        SELECT trim(receiver_name) AS name, trim(receiver_phone) AS phone,
+          lower(trim(receiver_name)) AS name_key,
+          replace(replace(replace(replace(replace(replace(replace(trim(receiver_phone), ' ', ''), '-', ''), '(', ''), ')', ''), '+', ''), '/', ''), '.', '') AS phone_key,
+          created_at
+        FROM parcels
+        WHERE (? = 1 OR branch_id = ? OR upper(city_code) = upper(?))
+          AND trim(receiver_name) <> '' AND trim(receiver_phone) <> ''
+      )
+      SELECT name, phone FROM contacts
+      WHERE instr(CASE WHEN ? = 1 THEN phone_key ELSE name_key END, ?) > 0
+      GROUP BY name_key, phone_key
+      ORDER BY max(created_at) DESC
+      LIMIT 5
+      ''',
+      variables: [
+        Variable.withInt(isAdmin ? 1 : 0),
+        Variable.withString(branchId ?? ''),
+        Variable.withString(cityCode ?? ''),
+        Variable.withInt(byPhone ? 1 : 0),
+        Variable.withString(term),
+      ],
+      readsFrom: {parcels},
+    ).get();
+    return rows
+        .map(
+          (row) => (
+            name: row.read<String>('name'),
+            phone: row.read<String>('phone'),
+          ),
+        )
+        .toList();
+  }
+
   Future<int> insertParcel(ParcelsCompanion entry) {
     return into(parcels).insert(entry);
   }

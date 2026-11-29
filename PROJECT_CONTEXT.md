@@ -163,7 +163,8 @@ cursors across branch accounts on the same device.
 
 Parcel History supports local filtering by tracking ID, receiver name, and receiver phone. Keep the search field mounted across empty/non-empty result states so typing a query that returns no rows does not drop keyboard focus.
 
-Create Parcel offers receiver suggestions from the signed-in branch's locally cached parcel history. Typing at least three characters in Receiver Name or three digits in Receiver Phone shows up to five matching name/phone pairs after a short debounce. Repeated identical pairs are collapsed, but matching names with different phone numbers stay separate. Selecting a suggestion fills both receiver fields; neither field is changed automatically while typing. This is local/offline and does not query Supabase or change the database schema.
+Create Parcel offers receiver suggestions from the signed-in branch's local Drift parcel cache. Typing at least three characters in Receiver Name or three digits in Receiver Phone runs a debounced, branch-scoped, read-only SQLite query with `LIMIT 5`; opening the form no longer watches/loads the full parcel history for suggestions. Repeated identical pairs are collapsed, but matching names with different phone numbers stay separate. Selecting a suggestion fills both receiver fields; neither field is changed automatically while typing. This is local/offline and does not query Supabase or change the database schema.
+Receiver text controllers clear when the signed-in account changes, and pending suggestion results from a previous account are ignored. Phone lookup normalizes common punctuation (`+`, `/`, `.`, spaces, hyphens, parentheses) in stored numbers before matching typed digits.
 
 Parcel History also supports QR search/open. The QR scanner lives beside the
 search field, reads voucher QR codes with the camera, extracts tracking IDs such

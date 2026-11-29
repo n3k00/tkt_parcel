@@ -19,6 +19,80 @@ void main() {
     await database.close();
   });
 
+  test('receiver lookup is branch-scoped, deduplicated and limited', () async {
+    for (var i = 0; i < 8; i++) {
+      await repository.createParcel(
+        _buildParcel(
+          trackingId: 'TGI-260101-000$i',
+          branchId: 'source_tgi',
+        ).copyWith(receiverName: 'Ma Su $i', receiverPhone: '09123456$i'),
+      );
+    }
+    await repository.createParcel(
+      _buildParcel(
+        trackingId: 'LSO-260101-0001',
+        cityCode: 'LSO',
+        branchId: 'source_lso',
+      ).copyWith(receiverName: 'Ma Su Other', receiverPhone: '091234569'),
+    );
+    await repository.createParcel(
+      _buildParcel(
+        trackingId: 'TGI-260101-0008',
+        branchId: 'source_tgi',
+      ).copyWith(receiverName: 'Ma Su 7', receiverPhone: '091234567'),
+    );
+
+    final results = await repository.findReceivers(
+      query: 'MA SU',
+      byPhone: false,
+      isAdmin: false,
+      branchId: 'source_tgi',
+      cityCode: 'TGI',
+    );
+    expect(results, hasLength(5));
+    expect(results.any((row) => row.name == 'Ma Su Other'), isFalse);
+    final duplicateResults = await repository.findReceivers(
+      query: 'Ma Su 7',
+      byPhone: false,
+      isAdmin: false,
+      branchId: 'source_tgi',
+      cityCode: 'TGI',
+    );
+    expect(duplicateResults, hasLength(1));
+    expect(
+      await repository.findReceivers(
+        query: '4567',
+        byPhone: true,
+        isAdmin: false,
+        branchId: 'source_tgi',
+        cityCode: 'TGI',
+      ),
+      isNotEmpty,
+    );
+    expect(
+      await repository.findReceivers(
+        query: 'Ma Su',
+        byPhone: false,
+        isAdmin: false,
+      ),
+      isEmpty,
+    );
+    await repository.createParcel(
+      _buildParcel(
+        trackingId: 'TGI-260101-0099',
+        branchId: 'source_tgi',
+      ).copyWith(receiverName: 'Formatted Phone', receiverPhone: '+09/123.456'),
+    );
+    final formatted = await repository.findReceivers(
+      query: '09123456',
+      byPhone: true,
+      isAdmin: false,
+      branchId: 'source_tgi',
+      cityCode: 'TGI',
+    );
+    expect(formatted.any((row) => row.name == 'Formatted Phone'), isTrue);
+  });
+
   test('creates a parcel locally with offline-safe defaults', () async {
     final id = await repository.createParcel(
       _buildParcel(trackingId: 'TGI-A1-250317-0001'),

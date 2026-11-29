@@ -11,6 +11,20 @@ class ParcelRepository {
 
   final ParcelsDao _parcelsDao;
 
+  Future<List<({String name, String phone})>> findReceivers({
+    required String query,
+    required bool byPhone,
+    required bool isAdmin,
+    String? branchId,
+    String? cityCode,
+  }) => _parcelsDao.findReceivers(
+    query: query,
+    byPhone: byPhone,
+    isAdmin: isAdmin,
+    branchId: branchId,
+    cityCode: cityCode,
+  );
+
   Stream<List<ParcelModel>> watchParcels() {
     return _parcelsDao.watchAllParcels().map(
       (rows) => rows.map(ParcelMapper.toModel).toList(),
