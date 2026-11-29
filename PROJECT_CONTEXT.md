@@ -87,7 +87,7 @@ at `0` for every label size, including `80 x 60 mm`; the settings screen uses
 the same effective range as the renderer so slider changes are visible in
 preview and print.
 
-Printer connect currently uses the package default `PrinterConnectPage`. Open it through `openPrinterConnectPage(...)` so Android Bluetooth/Nearby devices permissions are checked first. Avoid replacing the package UI unless explicitly requested. The app currently depends on `pos_printer_kit` branch `codex/fix-printer-connection-hangs` with package path `packages/pos_printer_kit`; that branch moves retry/disconnect-before-connect handling into the package/core layer.
+Printer connect currently uses the package default `PrinterConnectPage`. Open it through `openPrinterConnectPage(...)` so Android Bluetooth/Nearby devices permissions are checked first. Avoid replacing the package UI unless explicitly requested. The app pins `pos_printer_kit` to upstream root-package commit `d984b825b6337738b687c645a9b3485cfce81877`, rather than floating on `main`. Real-printer scan/connect and receipt/label output still require device verification after this update.
 
 Official voucher printing is server-first for new parcels: the app must call Supabase `create_parcel_with_counter(...)`, receive the official `tracking_id`, repaint the voucher with that ID, save locally, and only then print. Preview/local draft IDs are not authoritative.
 
@@ -162,6 +162,8 @@ older pages from the server with the oldest-created cursor. Never share sync
 cursors across branch accounts on the same device.
 
 Parcel History supports local filtering by tracking ID, receiver name, and receiver phone. Keep the search field mounted across empty/non-empty result states so typing a query that returns no rows does not drop keyboard focus.
+
+Create Parcel offers receiver suggestions from the signed-in branch's locally cached parcel history. Typing at least three characters in Receiver Name or three digits in Receiver Phone shows up to five matching name/phone pairs after a short debounce. Repeated identical pairs are collapsed, but matching names with different phone numbers stay separate. Selecting a suggestion fills both receiver fields; neither field is changed automatically while typing. This is local/offline and does not query Supabase or change the database schema.
 
 Parcel History also supports QR search/open. The QR scanner lives beside the
 search field, reads voucher QR codes with the camera, extracts tracking IDs such

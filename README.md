@@ -97,7 +97,7 @@ For Android gate workflows, apply Supabase SQL in order: `schema.sql`,
 - Label Settings supports `75 x 50 mm`, `80 x 60 mm`, and portrait `75 x 90 mm` label stock. The selected size controls label preview, captured image size, and TSPL print width/height.
 - `75 x 50 mm` and `80 x 60 mm` labels use compact layouts with a right-side tracking-ID QR; the 75 x 50 layout omits tracking ID text.
 - `75 x 90 mm` labels use a portrait shipping layout with date, receiver details, parcel type, optional note, QR, and tracking ID. The settings screen uses a full-width size dropdown so all three choices remain readable on phones.
-- `pos_printer_kit` is currently pinned to Git branch `codex/fix-printer-connection-hangs` at package path `packages/pos_printer_kit` so connection retry/disconnect-before-connect behavior stays in the package/core layer.
+- `pos_printer_kit` is pinned to upstream Git commit `d984b825b6337738b687c645a9b3485cfce81877` at the repository root. Do not float this dependency on `main`; test Bluetooth scan/connect plus receipt and label printing on real printers before a production release.
 
 ## Verification
 

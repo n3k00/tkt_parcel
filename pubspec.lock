@@ -867,9 +867,9 @@ packages:
   pos_printer_kit:
     dependency: "direct main"
     description:
-      path: "packages/pos_printer_kit"
-      ref: "codex/fix-printer-connection-hangs"
-      resolved-ref: c393090d6b14d6a4052cc85b0f0af5a7e7bd0c4f
+      path: "."
+      ref: d984b825b6337738b687c645a9b3485cfce81877
+      resolved-ref: d984b825b6337738b687c645a9b3485cfce81877
       url: "https://github.com/n3k00/pos_printer_kit.git"
     source: git
     version: "0.1.0"
@@ -892,9 +892,9 @@ packages:
   print_bluetooth_thermal:
     dependency: transitive
     description:
-      path: "packages/pos_printer_kit/vendor/print_bluetooth_thermal"
-      ref: c393090d6b14d6a4052cc85b0f0af5a7e7bd0c4f
-      resolved-ref: c393090d6b14d6a4052cc85b0f0af5a7e7bd0c4f
+      path: "vendor/print_bluetooth_thermal"
+      ref: d984b825b6337738b687c645a9b3485cfce81877
+      resolved-ref: d984b825b6337738b687c645a9b3485cfce81877
       url: "https://github.com/n3k00/pos_printer_kit.git"
     source: git
     version: "1.1.9"

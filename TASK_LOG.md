@@ -6,6 +6,9 @@ TKT Parcel is an offline-first Flutter parcel voucher app focused on Android cou
 Latest full product/release status: Unknown / needs confirmation.
 
 ## Completed Work
+- Updated `pos_printer_kit` from the old connection-fix branch to upstream root-package commit `d984b825b6337738b687c645a9b3485cfce81877`. `flutter pub get`, full `flutter analyze`, all 79 tests, and Android dev debug APK build passed. Real-printer scan/connect, receipt printing, and each label size still need operator verification before production release. No version bump or production build was made.
+- Added Receiver Name/Phone suggestions on Create Parcel from branch-visible local parcel history. A selected name/phone pair fills both receiver fields; typing alone never replaces either field. Duplicate pairs collapse, while same-name/different-phone pairs remain separate. No database schema or Supabase changes.
+- Verified receiver suggestion matching, limits, and field auto-fill with four targeted tests; targeted `flutter analyze` and `git diff --check` passed. Real-device keyboard/suggestion interaction remains to be checked.
 - Removed unconditional Create Parcel form reset from Home mount. Form state now tracks signed-in user ID, and login/sign-out invalidates the draft; voucher completion keeps its existing reset/recovery behavior. Drafts are still memory-only across app process termination.
 - Verified the form-reset change with six app/drawer/voucher widget tests, targeted Dart analysis of changed files, and `git diff --check`; all passed. Real-device draft preservation across profile refresh still needs operator verification.
 - Split / Correct Voucher Reference offers case-insensitive `kg`-boundary parcel type suggestion chips from the parent; original reference text and server data stay unchanged.
@@ -143,6 +146,7 @@ Latest full product/release status: Unknown / needs confirmation.
 - Keep driver vehicle number uniqueness active-only. Inactive historical duplicate `vehicle_no` rows may remain for history.
 
 ## Decisions
+- Receiver autocomplete is limited to branch-visible local parcel history. Name or phone input can suggest existing name/phone pairs; selection fills both fields. No sender autocomplete, Supabase search, or schema change.
 - Use Riverpod/provider/repository/service patterns for new work unless architecture changes are explicitly requested.
 - Keep Codex changes minimal and task-focused.
 - Do not refactor unrelated files.

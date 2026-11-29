@@ -45,8 +45,7 @@ dependencies:
   pos_printer_kit:
     git:
       url: https://github.com/n3k00/pos_printer_kit.git
-      ref: codex/fix-printer-connection-hangs
-      path: packages/pos_printer_kit
+      ref: d984b825b6337738b687c645a9b3485cfce81877
   image_picker: ^1.2.1
   package_info_plus: ^9.0.0
   permission_handler: ^11.4.0
