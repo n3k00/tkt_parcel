@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:pos_printer_kit/pos_printer_kit.dart';
 
 import '../constants/voucher_layout.dart';
+import 'voucher_print_speed.dart';
 
 class PrintService {
   const PrintService();
@@ -13,8 +14,14 @@ class PrintService {
   PrinterPrintConfig defaultVoucherConfig({
     int copies = 1,
     int width = VoucherLayout.printableWidth,
+    VoucherPrintSpeed speed = VoucherPrintSpeed.stable,
   }) {
-    return PrinterPrintConfig.label(width: width, copies: copies);
+    return PrinterPrintConfig.label(
+      width: width,
+      copies: copies,
+      maxChunkSize: speed.chunkSize,
+      chunkDelayMs: speed.delayMs,
+    );
   }
 
   Future<Uint8List> captureWidgetAsPng(

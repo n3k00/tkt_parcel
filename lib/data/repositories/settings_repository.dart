@@ -1,4 +1,5 @@
 import 'dart:math';
+import '../../core/services/voucher_print_speed.dart';
 
 import '../../core/constants/receipt_strings.dart';
 import '../../shared/models/label_settings_config.dart';
@@ -146,6 +147,14 @@ class SettingsRepository {
 
   Future<void> savePrinterPreset(String preset) async {
     await _preferences.setPrinterPreset(preset.trim().toLowerCase());
+  }
+
+  VoucherPrintSpeed getVoucherPrintSpeed() {
+    return VoucherPrintSpeed.fromId(_preferences.getVoucherPrintSpeed());
+  }
+
+  Future<void> saveVoucherPrintSpeed(VoucherPrintSpeed speed) async {
+    await _preferences.setVoucherPrintSpeed(speed.name);
   }
 
   Future<LabelSettingsConfig> getLabelSettings({

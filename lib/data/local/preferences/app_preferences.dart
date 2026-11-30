@@ -25,6 +25,7 @@ class AppPreferences {
   static const _receiptPaddingBottomKey = 'receipt_padding_bottom';
   static const _footerMessageKey = 'voucher_footer_message';
   static const _printerPresetKey = 'printer_preset';
+  static const _voucherPrintSpeedKey = 'voucher_print_speed';
   static const _labelSizeKey = 'label_size';
   static const _labelTitleFontSizeKey = 'label_title_font_size';
   static const _labelSubtitleFontSizeKey = 'label_subtitle_font_size';
@@ -122,6 +123,8 @@ class AppPreferences {
   String? getFooterMessage() => _preferences.getString(_footerMessageKey);
 
   String? getPrinterPreset() => _preferences.getString(_printerPresetKey);
+  String? getVoucherPrintSpeed() =>
+      _preferences.getString(_voucherPrintSpeedKey);
 
   String? getLabelSize() => _preferences.getString(_labelSizeKey);
 
@@ -311,6 +314,10 @@ class AppPreferences {
 
   Future<bool> setPrinterPreset(String value) {
     return _preferences.setString(_printerPresetKey, value);
+  }
+
+  Future<bool> setVoucherPrintSpeed(String value) {
+    return _preferences.setString(_voucherPrintSpeedKey, value);
   }
 
   Future<bool> setLabelSize(String value) {

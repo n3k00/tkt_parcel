@@ -88,6 +88,7 @@ the same effective range as the renderer so slider changes are visible in
 preview and print.
 
 Printer connect currently uses the package default `PrinterConnectPage`. Open it through `openPrinterConnectPage(...)` so Android Bluetooth/Nearby devices permissions are checked first. Avoid replacing the package UI unless explicitly requested. The app pins `pos_printer_kit` to upstream root-package commit `d984b825b6337738b687c645a9b3485cfce81877`, rather than floating on `main`. Real-printer scan/connect and receipt/label output still require device verification after this update.
+Printer Settings has a device-local Voucher Print Speed preset: Stable `180 bytes / 12 ms` (default), Balanced `512 / 6`, or Fast `1024 / 4`. First voucher print, voucher reprint, and retry use the selected config. TSPL sticker labels are unaffected. Fast must be validated on the actual printer for complete, repeated output before use in production.
 
 Official voucher printing is server-first for new parcels: the app must call Supabase `create_parcel_with_counter(...)`, receive the official `tracking_id`, repaint the voucher with that ID, save locally, and only then print. Preview/local draft IDs are not authoritative.
 

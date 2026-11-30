@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/services/backup_restore_service.dart';
 import '../../../../core/services/app_info_service.dart';
 import '../../../../core/services/storage_permission_service.dart';
+import '../../../../core/services/voucher_print_speed.dart';
 import '../../../../providers/parcel_repository_provider.dart';
 import '../../../../shared/models/app_setup_config.dart';
 import '../../../../shared/models/label_settings_config.dart';
@@ -97,6 +98,13 @@ Future<void> saveLastLabelPrinter(
 final printerPresetProvider = FutureProvider<String>((ref) async {
   final repository = await ref.watch(settingsRepositoryProvider.future);
   return repository.getPrinterPreset();
+});
+
+final voucherPrintSpeedProvider = FutureProvider<VoucherPrintSpeed>((
+  ref,
+) async {
+  final repository = await ref.watch(settingsRepositoryProvider.future);
+  return repository.getVoucherPrintSpeed();
 });
 
 final settingsDataProvider = FutureProvider<SettingsViewData>((ref) async {

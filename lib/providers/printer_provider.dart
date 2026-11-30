@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos_printer_kit/pos_printer_kit.dart';
 
 import '../core/services/print_service.dart';
+import '../core/services/voucher_print_speed.dart';
+import 'parcel_repository_provider.dart';
 import '../core/services/diagnostic_log_service.dart';
 import '../core/services/printer_observer_service.dart';
 import '../core/services/printer_service.dart';
@@ -245,8 +247,15 @@ class PrinterNotifier extends Notifier<PrinterState> {
     Uint8List imageBytes, {
     PrinterPrintConfig? config,
   }) async {
+    final speed = config == null
+        ? await ref
+              .read(settingsRepositoryProvider.future)
+              .then((repository) => repository.getVoucherPrintSpeed())
+              .catchError((_) => VoucherPrintSpeed.stable)
+        : VoucherPrintSpeed.stable;
     final printConfig =
-        config ?? ref.read(printServiceProvider).defaultVoucherConfig();
+        config ??
+        ref.read(printServiceProvider).defaultVoucherConfig(speed: speed);
     final success = await _repository.printImage(
       imageBytes,
       config: printConfig,
