@@ -1,5 +1,10 @@
 # Release Checklist
 
+## Current Candidate (1.0.19+22)
+- Signed production APK built at `build/app/outputs/flutter-apk/app-prod-release.apk`; package ID, versionCode/versionName, and APK signature verified. Signing certificate matches the prior release candidate.
+- Full analyzer and 79 tests passed before the version bump; operator reported Fast XP-P323B terms voucher and three repeat reprints completed faster without a stall.
+- Still required before distribution: install over an existing production app, confirm retained parcels/settings, then spot-check login and printing. No device was connected during this release build. Dev and prod keep separate local print-speed settings; select Fast in prod explicitly.
+
 ## MVP Scope
 - Android counter app for staff parcel voucher creation.
 - Staff login through Supabase Auth and active `staff_profiles`.
