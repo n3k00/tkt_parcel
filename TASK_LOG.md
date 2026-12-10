@@ -1,5 +1,14 @@
 # Task Log
 
+## 2026-12-10 - Build nullable-compatible Parcels candidate
+
+- Bumped to `1.0.20+23` and verified release package and certificate against
+  the prior production APK. Analyzer and 2 focused tests passed.
+- Built from `fb1cebc` with the version bump in an isolated release copy that
+  excluded the test-only integration plugin. Retained the test setup in source.
+- Gate rollout awaits the staged picker RPC. No live migration, device
+  upgrade, commit, or push was performed.
+
 ## 2026-12-10 - Run Gate picker on the Android device
 
 - `flutter test integration_test/gate_picker_test.dart -d <device> --flavor fixture`:
