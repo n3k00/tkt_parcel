@@ -49,6 +49,12 @@ android {
             dimension = "environment"
             manifestPlaceholders["appName"] = "TKT Parcel"
         }
+        create("fixture") {
+            dimension = "environment"
+            applicationIdSuffix = ".fixture"
+            versionNameSuffix = "-fixture"
+            manifestPlaceholders["appName"] = "TKT Parcel Picker Test"
+        }
     }
 
     signingConfigs {

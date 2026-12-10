@@ -15,7 +15,7 @@ class GateDriver {
     id: map['id'] as String,
     name: map['name'] as String,
     phone: map['phone'] as String,
-    vehicleNo: map['vehicle_no'] as String,
+    vehicleNo: map['vehicle_no'] as String? ?? '—',
   );
 }
 

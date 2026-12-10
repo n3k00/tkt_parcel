@@ -1,5 +1,26 @@
 # Task Log
 
+## 2026-12-10 - Run Gate picker on the Android device
+
+- `flutter test integration_test/gate_picker_test.dart -d <device> --flavor fixture`:
+  both Gate Ledger and Gate Incoming native tests passed. Assigned driver
+  appeared; the active unassigned driver did not.
+- Uses fixture provider overrides rather than Supabase. The fixture debug
+  APK uses a separate package ID from both Dev and production.
+
+## 2026-12-10 - Gate assigned-driver picker
+
+- Gate Ledger and Incoming share a fail-closed picker fed by the staged
+  assigned-driver RPC. Kept unassigned Driver decoding for display.
+- Static analysis and both focused fixture tests passed. Dev debug APK built.
+- No live DB change, production APK, or device UI test.
+
+## 2026-12-10 - Stage nullable Gate Driver compatibility
+
+- Gate Driver decoding now accepts NULL `vehicle_no` and displays an unassigned placeholder. No local or live database change.
+- Verification: `flutter analyze --no-pub` and `flutter test --no-pub test/gate_driver_null_vehicle_test.dart` passed.
+- Next: deploy a compatible client build before the separate server migration. No production APK was built in this stage.
+
 ## Current Status
 TKT Parcel is an offline-first Flutter parcel voucher app focused on Android counter operations. It uses Riverpod for state management and Drift/SQLite for local parcel data. The project has durable context documentation in `PROJECT_CONTEXT.md` and database-specific notes in `DATABASE_NOTES.md`.
 

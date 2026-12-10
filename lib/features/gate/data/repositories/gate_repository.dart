@@ -16,6 +16,19 @@ class GateRepository {
     return rows.map(GateDriver.fromMap).toList();
   }
 
+  Future<List<GateDriver>> fetchAssignedDrivers() async {
+    final rows = await _client.rpc<List<dynamic>>('list_gate_assigned_drivers');
+    return rows
+        .cast<Map<String, dynamic>>()
+        .where(
+          (row) =>
+              row['vehicle_no'] is String &&
+              (row['vehicle_no'] as String).trim().isNotEmpty,
+        )
+        .map(GateDriver.fromMap)
+        .toList();
+  }
+
   Future<List<GateLedger>> fetchLedgers() async {
     final rows = await _client
         .from('gate_ledger_mains')

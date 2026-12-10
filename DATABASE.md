@@ -1,5 +1,13 @@
 # Database
 
+Gate selection requires the read-only `list_gate_assigned_drivers` RPC.
+The draft is in the Windows Ledger repo under `supabase/drafts/` and has not
+been applied. Deploy that reviewed RPC before distributing this client.
+
+## Pending server compatibility
+
+The Windows Ledger repository holds an unapplied migration allowing NULL `drivers.vehicle_no` for active unassigned drivers. TKT Parcel only updates its client decoder in this stage; no live migration or local Drift schema change is made.
+
 ## Local Drift database
 
 The local SQLite database is defined in `lib/data/local/database/app_database.dart`. Current `schemaVersion` is `4` and the principal tables are parcels, parcel events, and towns, accessed through their DAOs.

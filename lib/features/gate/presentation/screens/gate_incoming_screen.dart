@@ -8,6 +8,7 @@ import '../../../../shared/widgets/app_loading.dart';
 import '../../../../shared/widgets/app_scaffold.dart';
 import '../../data/models/gate_models.dart';
 import '../../providers/gate_providers.dart';
+import '../widgets/gate_assigned_driver_picker.dart';
 import '../widgets/gate_text_prompt_dialog.dart';
 
 class GateIncomingScreen extends ConsumerWidget {
@@ -58,7 +59,7 @@ class GateIncomingScreen extends ConsumerWidget {
   }
 
   Future<void> _createIncoming(BuildContext context, WidgetRef ref) async {
-    final driver = await _pickDriver(context, ref);
+    final driver = await showGateAssignedDriverPicker(context);
     if (driver == null || !context.mounted) return;
     await _run(
       context,
@@ -826,25 +827,6 @@ Widget _field(
   keyboardType: number ? TextInputType.number : TextInputType.text,
   decoration: InputDecoration(labelText: label),
 );
-
-Future<GateDriver?> _pickDriver(BuildContext context, WidgetRef ref) async {
-  final drivers = await ref.read(gateDriversProvider.future);
-  if (!context.mounted) return null;
-  return showDialog<GateDriver>(
-    context: context,
-    builder: (context) => SimpleDialog(
-      title: const Text('Select Driver'),
-      children: drivers
-          .map(
-            (driver) => SimpleDialogOption(
-              onPressed: () => Navigator.pop(context, driver),
-              child: Text('${driver.name}  |  ${driver.vehicleNo}'),
-            ),
-          )
-          .toList(),
-    ),
-  );
-}
 
 Future<String?> _promptText(
   BuildContext context,

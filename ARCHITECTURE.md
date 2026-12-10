@@ -1,5 +1,15 @@
 # Architecture
 
+## Gate driver selection
+
+Gate Ledger and Gate Incoming use the same picker and the checked
+`list_gate_assigned_drivers` RPC. The historical Driver display uses the
+existing provider. Picker errors never fall back to the historical list.
+
+## Nullable Gate Driver vehicle number
+
+`GateDriver` decodes NULL `drivers.vehicle_no` safely. The existing Gate data flow and local Drift schema are unchanged. The backend migration remains pending until compatible client builds are deployed.
+
 ## Application structure
 
 TKT Parcel is a Flutter Android application organized by feature. Entry points are `lib/main_dev.dart`, `lib/main_prod.dart`, and `lib/main.dart`; `lib/bootstrap.dart` initializes configuration and optional Supabase access before starting the app.
