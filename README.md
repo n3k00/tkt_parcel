@@ -1,9 +1,9 @@
 # TKT Parcel
 
-Gate dispatch selection uses active assigned vehicles only. The new picker
-requires the staged server RPC listed in `DATABASE.md`.
+Gate dispatch selection uses active assigned vehicles only. The picker
+uses the live server RPC listed in `DATABASE.md`.
 
-Driver compatibility staging: Gate Driver reads can now display a Driver with no assigned vehicle. The required server migration is not live yet; this stage does not produce a release build.
+Driver compatibility rollout: Gate Driver reads can display a Driver with no assigned vehicle. The Gate picker and nullable-driver server migrations are live. A signed 1.0.20+23 candidate exists, but Gate device update/login/picker validation is pending before wider distribution.
 
 Offline-first Flutter parcel voucher app for Android.
 

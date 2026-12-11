@@ -1,8 +1,8 @@
 # Project Context
 
-## Driver compatibility staging (2026-12-10)
+## Driver compatibility rollout (2026-12-11)
 
-The Gate Driver model tolerates a missing vehicle number and displays an unassigned placeholder. This prepares for Android Admin-managed active drivers without cars. No local schema, live Supabase schema, or release build changed in this stage.
+The Gate Driver model tolerates a missing vehicle number and displays an unassigned placeholder. The Gate assigned-driver picker RPC, admin-only transport writes, and nullable-driver migrations are live. The signed 1.0.20+23 candidate includes the compatible picker, but a production Gate device update/login/picker smoke test remains pending. The local Drift schema is unchanged.
 
 ## Project Summary
 TKT Parcel is an offline-first Flutter parcel voucher app, currently focused on Android counter operations. It creates parcel vouchers locally, stores parcel data in SQLite, supports voucher preview/reprint flows, and integrates with Bluetooth/thermal printer workflows.

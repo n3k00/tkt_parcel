@@ -1,13 +1,12 @@
 # Release Checklist
 
-## Candidate (1.0.20+23) - Hold Gate rollout
+## Candidate (1.0.20+23) - Gate device smoke test pending
 
 - Signed APK includes nullable driver reads and the active-assignment picker.
 - Package, version and certificate continuity verified; device upgrade was
   not run. Targeted widget tests and analyzer passed.
-- Do not distribute to Gate devices until the reviewed
-  `list_gate_assigned_drivers` RPC is live. Without it, the new picker cannot
-  open new Gate Ledger or Incoming records.
+- `list_gate_assigned_drivers` is live and passed the Gate database-context
+  check. Test login and the picker on a Gate device before wider distribution.
 
 ## Current Candidate (1.0.19+22)
 - Signed production APK built at `build/app/outputs/flutter-apk/app-prod-release.apk`; package ID, versionCode/versionName, and APK signature verified. Signing certificate matches the prior release candidate.

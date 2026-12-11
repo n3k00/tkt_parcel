@@ -8,7 +8,7 @@ existing provider. Picker errors never fall back to the historical list.
 
 ## Nullable Gate Driver vehicle number
 
-`GateDriver` decodes NULL `drivers.vehicle_no` safely. The existing Gate data flow and local Drift schema are unchanged. The backend migration remains pending until compatible client builds are deployed.
+`GateDriver` decodes NULL `drivers.vehicle_no` safely. Gate Ledger and Incoming use the live `list_gate_assigned_drivers` read RPC so active unassigned drivers are not selectable. The nullable-driver migration is live; the local Drift schema is unchanged. The compatible 1.0.20+23 candidate still needs a Gate device smoke test before wider distribution.
 
 ## Application structure
 

@@ -1,5 +1,10 @@
 # Task Log
 
+## 2026-12-11 - Reconcile Gate driver rollout docs
+
+- Updated project docs to reflect the live Gate picker and nullable-driver migrations. The signed 1.0.20+23 candidate still needs update-install/login/picker validation on a production Gate device.
+- No APK build, device install, or database change in this documentation pass.
+
 ## 2026-12-10 - Build nullable-compatible Parcels candidate
 
 - Bumped to `1.0.20+23` and verified release package and certificate against

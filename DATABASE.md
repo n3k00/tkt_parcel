@@ -1,12 +1,13 @@
 # Database
 
 Gate selection requires the read-only `list_gate_assigned_drivers` RPC.
-The draft is in the Windows Ledger repo under `supabase/drafts/` and has not
-been applied. Deploy that reviewed RPC before distributing this client.
+The Windows Ledger migration `20261210102609_gate_assigned_driver_picker.sql` is live.
+SQL role-context verification passed; perform a Gate device smoke test before
+wider distribution.
 
-## Pending server compatibility
+## Live server compatibility (2026-12-11)
 
-The Windows Ledger repository holds an unapplied migration allowing NULL `drivers.vehicle_no` for active unassigned drivers. TKT Parcel only updates its client decoder in this stage; no live migration or local Drift schema change is made.
+The Windows Ledger migrations `20261211014542_admin_only_driver_vehicle_writes.sql` and `20261211014616_allow_unassigned_drivers.sql` are live. `drivers.vehicle_no` now accepts NULL for active unassigned drivers; the Gate client decoder and assigned-driver picker are compatible. No local Drift schema change was needed. The signed 1.0.20+23 candidate is not yet verified on a production Gate device.
 
 ## Local Drift database
 
