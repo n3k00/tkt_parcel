@@ -5,7 +5,6 @@ import 'package:crypto/crypto.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class AppRelease {
   const AppRelease({
@@ -34,28 +33,17 @@ class AppUpdateService {
       'https://api.github.com/repos/n3k00/tkt-parcel-releases/releases/latest';
   static const productionPackage = 'com.theinkhathu.parcel';
   static const apkAssetName = 'tkt-parcel-prod.apk';
-  static const _lastCheckKey = 'app_update_last_check_at';
   static const _maxApkBytes = 200 * 1024 * 1024;
+  static const _checkTimeout = Duration(seconds: 15);
 
   Future<bool> get isProductionApp async =>
       (await PackageInfo.fromPlatform()).packageName == productionPackage;
 
-  Future<AppRelease?> checkForUpdate({bool automatic = false}) async {
+  Future<AppRelease?> checkForUpdate() async {
     final installed = await PackageInfo.fromPlatform();
     if (installed.packageName != productionPackage) return null;
 
-    if (automatic) {
-      final preferences = await SharedPreferences.getInstance();
-      final lastCheck = preferences.getInt(_lastCheckKey) ?? 0;
-      final now = DateTime.now().millisecondsSinceEpoch;
-      if (now - lastCheck < const Duration(days: 1).inMilliseconds) {
-        return null;
-      }
-      await preferences.setInt(_lastCheckKey, now);
-    }
-
-    final client = HttpClient()
-      ..connectionTimeout = const Duration(seconds: 15);
+    final client = HttpClient()..connectionTimeout = _checkTimeout;
     try {
       final request = await client.getUrl(Uri.parse(releaseApi));
       request.headers.set(
@@ -63,12 +51,15 @@ class AppUpdateService {
         'application/vnd.github+json',
       );
       request.headers.set(HttpHeaders.userAgentHeader, 'TKT-Parcel-Android');
-      final response = await request.close();
+      final response = await request.close().timeout(_checkTimeout);
       if (response.statusCode == HttpStatus.notFound) return null;
       if (response.statusCode != HttpStatus.ok) {
         throw HttpException('Update check failed (${response.statusCode}).');
       }
-      final body = await utf8.decoder.bind(response).join();
+      final body = await utf8.decoder
+          .bind(response)
+          .join()
+          .timeout(_checkTimeout);
       final release = parseRelease(jsonDecode(body));
       final installedBuild = int.tryParse(installed.buildNumber);
       if (installedBuild == null) {

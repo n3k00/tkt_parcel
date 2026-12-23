@@ -4,7 +4,9 @@
 
 Android production releases use the separate public
 [`n3k00/tkt-parcel-releases`](https://github.com/n3k00/tkt-parcel-releases)
-repository. Settings > App Update checks manually; Home checks at most daily.
+repository. Settings > App Update checks manually. On a fresh app launch,
+Home checks once and offers Update Now/Later when a newer release is available;
+choosing Update Now opens the download flow. No persisted 24-hour limit.
 For each verified release, use tag `vVERSION+BUILD` (for example,
 `v1.0.21+24`) and upload the signed prod APK as `tkt-parcel-prod.apk`.
 GitHub's asset SHA-256 digest and size are checked before the Android installer

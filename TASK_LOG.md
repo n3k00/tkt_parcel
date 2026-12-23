@@ -1,5 +1,20 @@
 # Task Log
 
+## Check for app updates on every fresh launch
+
+- Removed the persisted 24-hour automatic-update limit. Home checks once per
+  root Riverpod app session; a fresh app launch checks again even on the same
+  day. Returning from another screen does not repeat the automatic request.
+- Update Now passes the already checked release to the download screen and
+  starts download after explicit user approval; Later remains available.
+  Settings > App Update still runs manual checks independently. Offline/check
+  failures remain non-blocking. Added bounded response/body wait for checks.
+- Focused tests cover new launches, duplicate/concurrent checks, offline retry
+  on a fresh launch/manual check, and direct/manual download screen behavior.
+  All 8 focused tests and all 89 Flutter tests passed; analyzer found no issues.
+- No database, version bump, APK build, GitHub publish or commit/push changes.
+  Real-device startup prompt verification remains pending.
+
 ## Android updater validation release (1.0.22+25)
 
 - Operator confirmed 1.0.21+24 works on the connected production test install

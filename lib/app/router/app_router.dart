@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/config/app_config.dart';
+import '../../core/services/app_update_service.dart';
 import '../../features/auth/presentation/screens/account_screen.dart';
 import '../../features/auth/presentation/screens/auth_gate.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
@@ -125,8 +126,11 @@ class AppRouter {
           settings: settings,
         );
       case AppUpdateScreen.routeName:
+        final release = settings.arguments;
         return MaterialPageRoute(
-          builder: (_) => const AppUpdateScreen(),
+          builder: (_) => AppUpdateScreen(
+            initialRelease: release is AppRelease ? release : null,
+          ),
           settings: settings,
         );
       case ParcelListScreen.routeName:

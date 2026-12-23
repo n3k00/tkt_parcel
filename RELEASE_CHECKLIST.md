@@ -1,5 +1,13 @@
 # Release Checklist
 
+## Next startup-check change (source only)
+
+- Verify two fresh launches on the same day detect a newer release, Later
+  preserves normal use, Home navigation does not repeat the prompt, and
+  Update Now starts the checked APK download. Settings manual check must
+  still work. Offline launch must remain usable.
+- No new APK/version has been published for this change yet.
+
 ## Current Candidate (1.0.22+25) - controlled updater validation
 
 - Published signed `v1.0.22+25` to the Android release channel for testing.

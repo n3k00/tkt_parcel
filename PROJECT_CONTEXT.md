@@ -3,8 +3,12 @@
 ## Android App Updates
 
 The production app checks public `n3k00/tkt-parcel-releases` GitHub Releases
-for optional updates. Settings has a manual update screen; Home checks at most
-once per day. Tags follow `vVERSION+BUILD` and the APK asset is named
+for optional updates. Settings has a manual update screen. The current source
+checks once per fresh app launch after reaching Home, without the previous
+24-hour limit; returning to Home within the same app session does not repeat
+the check. An optional Update Now/Later dialog reuses the checked release for
+download. This startup-check change is not yet included in a new APK release.
+Tags follow `vVERSION+BUILD` and the APK asset is named
 `tkt-parcel-prod.apk`. The app verifies GitHub's asset SHA-256 and size before
 opening Android's installer. Dev/fixture package IDs do not receive updates.
 Signed updater-enabled production `1.0.21+24` is installed on the test phone.

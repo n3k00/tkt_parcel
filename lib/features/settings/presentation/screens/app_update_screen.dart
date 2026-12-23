@@ -1,19 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/services/app_update_service.dart';
+import '../../../../providers/app_update_provider.dart';
 import '../../../../shared/widgets/app_scaffold.dart';
 
-class AppUpdateScreen extends StatefulWidget {
-  const AppUpdateScreen({super.key});
+class AppUpdateScreen extends ConsumerStatefulWidget {
+  const AppUpdateScreen({super.key, this.initialRelease});
 
   static const routeName = '/settings/app-update';
+  final AppRelease? initialRelease;
 
   @override
-  State<AppUpdateScreen> createState() => _AppUpdateScreenState();
+  ConsumerState<AppUpdateScreen> createState() => _AppUpdateScreenState();
 }
 
-class _AppUpdateScreenState extends State<AppUpdateScreen> {
-  final _updates = const AppUpdateService();
+class _AppUpdateScreenState extends ConsumerState<AppUpdateScreen> {
+  AppUpdateService get _updates => ref.read(appUpdateServiceProvider);
   AppRelease? _release;
   bool _checking = true;
   bool _downloading = false;
@@ -23,7 +26,15 @@ class _AppUpdateScreenState extends State<AppUpdateScreen> {
   @override
   void initState() {
     super.initState();
-    _check();
+    _release = widget.initialRelease;
+    if (_release == null) {
+      _check();
+    } else {
+      _checking = false;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _downloadAndInstall();
+      });
+    }
   }
 
   Future<void> _check() async {

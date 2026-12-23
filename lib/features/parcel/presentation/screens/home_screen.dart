@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/layout/app_responsive.dart';
-import '../../../../core/services/app_update_service.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../providers/app_update_provider.dart';
 import '../../../../providers/parcel_repository_provider.dart';
 import '../../../../providers/printer_provider.dart';
 import '../../../../shared/helpers/printer_connect_navigation.dart';
@@ -29,6 +29,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
       unawaited(_checkForUpdate());
       unawaited(
         ref
@@ -43,9 +44,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   Future<void> _checkForUpdate() async {
     try {
-      final release = await const AppUpdateService().checkForUpdate(
-        automatic: true,
-      );
+      final release = await ref.read(appLaunchUpdateCheckProvider)();
       if (!mounted ||
           release == null ||
           ModalRoute.of(context)?.isCurrent != true) {
@@ -65,13 +64,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ),
             FilledButton(
               onPressed: () => Navigator.pop(dialogContext, true),
-              child: const Text('View Update'),
+              child: const Text('Update Now'),
             ),
           ],
         ),
       );
       if (mounted && openUpdate == true) {
-        await Navigator.of(context).pushNamed(AppUpdateScreen.routeName);
+        await Navigator.of(
+          context,
+        ).pushNamed(AppUpdateScreen.routeName, arguments: release);
       }
     } catch (_) {
       // Update checks must not interrupt voucher creation when offline.

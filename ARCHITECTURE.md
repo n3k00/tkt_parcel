@@ -5,8 +5,10 @@
 `AppUpdateService` reads the latest published release from the separate public
 Android release repository. It compares Android versionCode, validates the
 production APK asset and SHA-256, downloads to app cache, then opens the Android
-system installer. Home does a best-effort daily check; Settings supports manual
-checks and shows download progress. No update runs in dev/fixture builds, no
+system installer. Home does one best-effort check per app launch using the
+root Riverpod scope, not a persisted daily timestamp. The user may select Later
+or explicitly select Update Now to download the checked APK. Settings still
+supports independent manual checks and shows download progress. No update runs in dev/fixture builds, no
 installation happens without user action, and local Drift data is untouched.
 
 ## Gate driver selection
