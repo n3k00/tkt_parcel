@@ -3,6 +3,10 @@
 ## Candidate (1.0.20+23) - Gate device smoke test pending
 
 - Signed APK includes nullable driver reads and the active-assignment picker.
+- For updater-enabled releases, publish only after an in-place install test:
+  use a `vVERSION+BUILD` tag and `tkt-parcel-prod.apk` asset in the separate
+  Android release repo. Confirm Settings update check, APK verification,
+  Android install confirmation, and retained local parcels/settings.
 - Package, version and certificate continuity verified; device upgrade was
   not run. Targeted widget tests and analyzer passed.
 - `list_gate_assigned_drivers` is live and passed the Gate database-context

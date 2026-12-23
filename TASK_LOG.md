@@ -1,5 +1,18 @@
 # Task Log
 
+## Android optional updater
+
+- Created public `n3k00/tkt-parcel-releases` repository for Android APKs,
+  separate from Windows releases. No APK or GitHub Release published.
+- Added production-only daily update check, Settings update screen, GitHub
+  release version/asset parsing, APK download/progress, SHA-256 and size checks,
+  and Android installer handoff. No database, version bump, or build changes.
+- Verified `flutter pub get`, `flutter analyze --no-pub`, focused update
+  metadata tests, and the full Flutter test suite (84 passed). Physical
+  install/update remains untested.
+- Next: install updater-enabled signed APK manually on a test device, publish a
+  newer verified signed APK, and test in-place update plus data retention.
+
 ## 2026-12-11 - Reconcile Gate driver rollout docs
 
 - Updated project docs to reflect the live Gate picker and nullable-driver migrations. The signed 1.0.20+23 candidate still needs update-install/login/picker validation on a production Gate device.

@@ -1,5 +1,19 @@
 # TKT Parcel
 
+## Optional Android Updates
+
+Android production releases use the separate public
+[`n3k00/tkt-parcel-releases`](https://github.com/n3k00/tkt-parcel-releases)
+repository. Settings > App Update checks manually; Home checks at most daily.
+For each verified release, use tag `vVERSION+BUILD` (for example,
+`v1.0.21+24`) and upload the signed prod APK as `tkt-parcel-prod.apk`.
+GitHub's asset SHA-256 digest and size are checked before the Android installer
+opens. The user must confirm installation. Dev/fixture builds never update.
+
+The first updater-enabled APK must be installed manually. Test an update over
+an existing production install and verify local data/settings before wider
+distribution. Do not upload a signing key, secret, backup, or untested APK.
+
 Gate dispatch selection uses active assigned vehicles only. The picker
 uses the live server RPC listed in `DATABASE.md`.
 

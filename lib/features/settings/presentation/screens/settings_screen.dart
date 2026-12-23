@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/constants/app_strings.dart';
+import '../../../../core/services/app_update_service.dart';
 import '../../../../core/layout/app_responsive.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
@@ -17,6 +18,7 @@ import 'label_settings_screen.dart';
 import 'receipt_settings_screen.dart';
 import 'backup_restore_screen.dart';
 import 'diagnostic_logs_screen.dart';
+import 'app_update_screen.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -123,6 +125,18 @@ class SettingsScreen extends ConsumerWidget {
                     },
                   ),
                   const Divider(height: 1, indent: AppSpacing.xl),
+                  if (appInfo.packageName ==
+                      AppUpdateService.productionPackage) ...[
+                    _SettingsListTile(
+                      icon: Icons.system_update_rounded,
+                      title: 'App Update',
+                      subtitle: 'Check for a new Android version.',
+                      onTap: () => Navigator.of(
+                        context,
+                      ).pushNamed(AppUpdateScreen.routeName),
+                    ),
+                    const Divider(height: 1, indent: AppSpacing.xl),
+                  ],
                   _SettingsInfoTile(
                     icon: Icons.info_outline,
                     title: AppStrings.appVersionTitle,

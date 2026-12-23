@@ -1,5 +1,14 @@
 # Architecture
 
+## Android app updates
+
+`AppUpdateService` reads the latest published release from the separate public
+Android release repository. It compares Android versionCode, validates the
+production APK asset and SHA-256, downloads to app cache, then opens the Android
+system installer. Home does a best-effort daily check; Settings supports manual
+checks and shows download progress. No update runs in dev/fixture builds, no
+installation happens without user action, and local Drift data is untouched.
+
 ## Gate driver selection
 
 Gate Ledger and Gate Incoming use the same picker and the checked

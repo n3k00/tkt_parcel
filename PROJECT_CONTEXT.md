@@ -1,5 +1,15 @@
 # Project Context
 
+## Android App Updates
+
+The production app checks public `n3k00/tkt-parcel-releases` GitHub Releases
+for optional updates. Settings has a manual update screen; Home checks at most
+once per day. Tags follow `vVERSION+BUILD` and the APK asset is named
+`tkt-parcel-prod.apk`. The app verifies GitHub's asset SHA-256 and size before
+opening Android's installer. Dev/fixture package IDs do not receive updates.
+No production release has been published in the new channel yet. The first
+updater-enabled APK requires a manual install. No database change was needed.
+
 ## Driver compatibility rollout (2026-12-11)
 
 The Gate Driver model tolerates a missing vehicle number and displays an unassigned placeholder. The Gate assigned-driver picker RPC, admin-only transport writes, and nullable-driver migrations are live. The signed 1.0.20+23 candidate includes the compatible picker, but a production Gate device update/login/picker smoke test remains pending. The local Drift schema is unchanged.
