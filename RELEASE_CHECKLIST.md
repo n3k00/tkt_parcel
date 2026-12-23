@@ -1,5 +1,29 @@
 # Release Checklist
 
+## Current Candidate (1.0.22+25) - controlled updater validation
+
+- Published signed `v1.0.22+25` to the Android release channel for testing.
+- Local APK: `build/app/outputs/flutter-apk/tkt-parcel-prod.apk`. Production
+  package, versionCode 25, versionName 1.0.22, signature continuity and update
+  permission verified. All 84 tests passed; no business logic/schema changes.
+- Public GitHub latest-release metadata, exact asset size and SHA-256 verified.
+- Operator reported successful in-app update and data retention. Independent
+  ADB confirmation remains pending because the connected device still reports
+  1.0.21+24. Verify the updated device and login/printing smoke checks before
+  wider rollout.
+
+## Candidate (1.0.21+24) - updater base
+
+- Retained signed base APK: `build/app/outputs/flutter-apk/tkt-parcel-1.0.21+24-prod.apk`.
+- Package `com.theinkhathu.parcel`, versionCode 24, versionName 1.0.21,
+  install permission, v2 signature, and prior signing certificate verified.
+- Analyzer passed; all 84 Flutter tests passed.
+- First install must be an in-place manual upgrade on an existing production
+  device. Check retained parcels/settings, login, printer operations, and
+  Settings > App Update. Then test a newer signed release via the updater.
+- No GitHub Release has been published; do not distribute broadly until the
+  device upgrade and updater workflow pass. No database changes.
+
 ## Candidate (1.0.20+23) - Gate device smoke test pending
 
 - Signed APK includes nullable driver reads and the active-assignment picker.

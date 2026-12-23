@@ -7,8 +7,13 @@ for optional updates. Settings has a manual update screen; Home checks at most
 once per day. Tags follow `vVERSION+BUILD` and the APK asset is named
 `tkt-parcel-prod.apk`. The app verifies GitHub's asset SHA-256 and size before
 opening Android's installer. Dev/fixture package IDs do not receive updates.
-No production release has been published in the new channel yet. The first
-updater-enabled APK requires a manual install. No database change was needed.
+Signed updater-enabled production `1.0.21+24` is installed on the test phone.
+The separate release channel now publishes signed `1.0.22+25` as its latest
+release for controlled updater validation; public asset digest and size match
+the local APK. The operator reported that the in-app update succeeded and
+existing data was retained. Independent ADB verification is still pending:
+the connected phone reports 1.0.21+24, so the reported updated device has not
+been identified. No database change was needed.
 
 ## Driver compatibility rollout (2026-12-11)
 

@@ -1,5 +1,45 @@
 # Task Log
 
+## Android updater validation release (1.0.22+25)
+
+- Operator confirmed 1.0.21+24 works on the connected production test install
+  and requested publication of 1.0.22+25 to exercise in-app updates.
+- Bumped only the version; built signed prod APK using the same verified
+  release source and certificate. All 84 Flutter tests passed again. Package,
+  versionCode 25, versionName 1.0.22, install permission and signature verified.
+- Published `v1.0.22+25` as latest in `n3k00/tkt-parcel-releases`, with asset
+  `tkt-parcel-prod.apk` (89,953,331 bytes). Verified unauthenticated latest API
+  and SHA-256 against the built APK.
+- At publication, the connected device still ran 1.0.21+24; no manual install,
+  uninstall or database change was performed.
+- Operator subsequently reported successful Automatic Update installation and
+  retained data. Independent ADB confirmation remains pending: the connected
+  device still reports 1.0.21+24. Verify the updated device's installed version
+  and remaining release smoke checks before broader distribution.
+
+## Android updater-enabled release candidate (1.0.21+24)
+
+- Bumped `pubspec.yaml` to `1.0.21+24` and built the signed production APK
+  from `a9b17eb` plus the version bump in an isolated release copy, excluding
+  only the test-only integration plugin. The source retains integration tests.
+- `flutter analyze --no-pub` and all 84 Flutter tests passed. The prior public
+  Supabase key was accepted by the live project; no credentials were changed.
+- Verified APK package `com.theinkhathu.parcel`, versionCode 24, versionName
+  1.0.21, install-package permission, v2 signature, and certificate continuity
+  with 1.0.20+23. Artifact: `build/app/outputs/flutter-apk/app-prod-release.apk`.
+- No connected device; manual in-place install, existing parcel/settings
+  retention, login/printing, and real updater download/install remain pending.
+- Subsequent device check: connected Android phone had only TKT Parcel Dev
+  (1.0.18+21), not the production package. No APK was installed or removed;
+  the production in-place upgrade test remains pending.
+- On operator request, installed the signed 1.0.21+24 production APK alongside
+  the Dev app on the connected phone and launched it successfully. Verified
+  the production activity resumed, and the separate Dev package retained its
+  original version, data directory and first-install time. This was a fresh
+  production install, not an in-place production upgrade. Login and updater
+  interaction remain pending.
+- No database changes, GitHub Release publication, or version-bump commit/push.
+
 ## Android optional updater
 
 - Created public `n3k00/tkt-parcel-releases` repository for Android APKs,
