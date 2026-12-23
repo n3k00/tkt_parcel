@@ -1,5 +1,22 @@
 # Task Log
 
+## Android startup-dialog validation release (1.0.24+27)
+
+- Bumped only the version from 1.0.23+26. Verified the release Dart source
+  matches the current app source; all 89 tests passed again. Built the signed
+  prod APK, verified package/versionCode 27/versionName 1.0.24, installer
+  permission, and prior certificate continuity.
+- Published `v1.0.24+27` as latest in the Android release channel. Verified
+  public latest metadata and `tkt-parcel-prod.apk` size (89,953,331 bytes)
+  and SHA-256 against the local APK. Retained the signed 1.0.23+26 base APK.
+- To test: fully close and reopen production 1.0.23+26, reach Home online,
+  check Update Now/Later, and verify upgrade to 1.0.24+27 with retained data.
+  No manual device installation, database or behavior change.
+- Operator subsequently reported that the launch dialog appeared and the
+  in-app update succeeded. The connected ADB device still reports 1.0.21+24;
+  independently confirming the reported updated device and data retention
+  for this specific update remains pending.
+
 ## Android startup-check release (1.0.23+26)
 
 - Pushed the startup-check implementation as `391778e`. Bumped to 1.0.23+26

@@ -1,9 +1,23 @@
 # Release Checklist
 
-## Current Candidate (1.0.23+26) - startup-check release
+## Current Candidate (1.0.24+27) - startup-dialog validation
 
-- Signed `v1.0.23+26` published as the latest release. Local APK:
-  `build/app/outputs/flutter-apk/tkt-parcel-prod.apk`. Package, versionCode 26,
+- Version-only signed `v1.0.24+27` published as latest; local APK:
+  `build/app/outputs/flutter-apk/tkt-parcel-prod.apk`. Package, versionCode 27,
+  versionName 1.0.24, installer permission, signature continuity, public asset
+  size and SHA-256 verified. All 89 tests passed again.
+- Start from `1.0.23+26` (retained signed base APK), fully close and reopen the
+  app, reach Home online, verify the automatic prompt, Later, Update Now and
+  retained data after installation. Manual check remains available.
+- Operator reported the startup dialog appeared and the update succeeded.
+  Independent installed-version check and post-update data retention for this
+  update remain pending; connected ADB device still reports 1.0.21+24.
+  No database or behavior change.
+
+## Candidate (1.0.23+26) - startup-check release
+
+- Signed `v1.0.23+26` was published. Retained base APK:
+  `build/app/outputs/flutter-apk/tkt-parcel-1.0.23+26-prod.apk`. Package, versionCode 26,
   versionName 1.0.23, installer permission, signature continuity, public asset
   size and SHA-256 verified. Analyzer and all 89 tests passed.
 
