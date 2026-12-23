@@ -1,17 +1,23 @@
 # Release Checklist
 
-## Next startup-check change (source only)
+## Current Candidate (1.0.23+26) - startup-check release
+
+- Signed `v1.0.23+26` published as the latest release. Local APK:
+  `build/app/outputs/flutter-apk/tkt-parcel-prod.apk`. Package, versionCode 26,
+  versionName 1.0.23, installer permission, signature continuity, public asset
+  size and SHA-256 verified. Analyzer and all 89 tests passed.
 
 - Verify two fresh launches on the same day detect a newer release, Later
   preserves normal use, Home navigation does not repeat the prompt, and
   Update Now starts the checked APK download. Settings manual check must
   still work. Offline launch must remain usable.
-- No new APK/version has been published for this change yet.
+- On-device startup dialog verification remains pending; install 1.0.23 first
+  and test against a later newer release. No database changes.
 
-## Current Candidate (1.0.22+25) - controlled updater validation
+## Candidate (1.0.22+25) - controlled updater validation
 
 - Published signed `v1.0.22+25` to the Android release channel for testing.
-- Local APK: `build/app/outputs/flutter-apk/tkt-parcel-prod.apk`. Production
+- Retained APK: `build/app/outputs/flutter-apk/tkt-parcel-1.0.22+25-prod.apk`. Production
   package, versionCode 25, versionName 1.0.22, signature continuity and update
   permission verified. All 84 tests passed; no business logic/schema changes.
 - Public GitHub latest-release metadata, exact asset size and SHA-256 verified.

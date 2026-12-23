@@ -1,5 +1,19 @@
 # Task Log
 
+## Android startup-check release (1.0.23+26)
+
+- Pushed the startup-check implementation as `391778e`. Bumped to 1.0.23+26
+  and built the signed prod APK from the verified isolated release source.
+- Analyzer passed before the version bump; all 89 Flutter tests passed again.
+  APK identity, versionCode 26, versionName 1.0.23, install permission and
+  production signing certificate continuity verified.
+- Published latest `v1.0.23+26` with `tkt-parcel-prod.apk` (89,953,331 bytes).
+  Verified public latest-release metadata, asset size and SHA-256 against the
+  local APK. Retained the prior 1.0.22+25 APK separately.
+- No database or manual device installation changes. Startup dialog requires
+  real-device validation with a newer available version. Users on 1.0.22 or
+  older may need Settings > App Update to install this release first.
+
 ## Check for app updates on every fresh launch
 
 - Removed the persisted 24-hour automatic-update limit. Home checks once per

@@ -7,14 +7,16 @@ for optional updates. Settings has a manual update screen. The current source
 checks once per fresh app launch after reaching Home, without the previous
 24-hour limit; returning to Home within the same app session does not repeat
 the check. An optional Update Now/Later dialog reuses the checked release for
-download. This startup-check change is not yet included in a new APK release.
+download. This startup-check change is included in signed `1.0.23+26`, now
+published as the latest Android GitHub Release. Older versions may need a
+manual Settings check to obtain it. Real-device prompt verification remains
+pending until a newer release is available.
 Tags follow `vVERSION+BUILD` and the APK asset is named
 `tkt-parcel-prod.apk`. The app verifies GitHub's asset SHA-256 and size before
 opening Android's installer. Dev/fixture package IDs do not receive updates.
 Signed updater-enabled production `1.0.21+24` is installed on the test phone.
-The separate release channel now publishes signed `1.0.22+25` as its latest
-release for controlled updater validation; public asset digest and size match
-the local APK. The operator reported that the in-app update succeeded and
+The earlier `1.0.22+25` release was published for controlled updater
+validation. The operator reported that the in-app update succeeded and
 existing data was retained. Independent ADB verification is still pending:
 the connected phone reports 1.0.21+24, so the reported updated device has not
 been identified. No database change was needed.
